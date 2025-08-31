@@ -34,6 +34,7 @@ class _LoginPageState extends State<LoginPage> {
 
   @override
   Widget build(BuildContext context) {
+    //dengerin perubahan state dari Bloc, lalu jalanin aksi sekali
     return BlocListener<AuthBloc, AuthState>(
       listener: (context, state) {
         if (state.status == StatusEnum.loading) {

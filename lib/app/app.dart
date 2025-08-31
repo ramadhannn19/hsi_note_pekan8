@@ -3,10 +3,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:hsinote/app/route.dart';
 import 'package:hsinote/bloc/bloc.dart';
-import 'package:hsinote/service/note/api_service.dart';
-import 'package:hsinote/service/user/api_service.dart';
+import 'package:hsinote/service/service.dart';
 import 'package:hsinote/view/login/login.dart';
-
 import 'theme.dart';
 
 class MyApp extends StatefulWidget {
@@ -16,6 +14,7 @@ class MyApp extends StatefulWidget {
   State<MyApp> createState() => _MyAppState();
 }
 
+//loading saat login
 class _MyAppState extends State<MyApp> {
   @override
   void initState() {
@@ -28,9 +27,7 @@ class _MyAppState extends State<MyApp> {
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
-        BlocProvider<AuthBloc>(
-          create: (context) => AuthBloc(UserApiServiceImpl()),
-        ),
+        BlocProvider<AuthBloc>(create: (context) => AuthBloc(TugasUserApi())),
         BlocProvider<NoteBloc>(
           create: (context) => NoteBloc(NoteApiServiceImpl()),
         ),
